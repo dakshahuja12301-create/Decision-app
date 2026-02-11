@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="res"></h2>
+  <p id="conf"></p>
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+fetch(`/result/${id}`)
+  .then(r => r.json())
+  .then(d => {
+    if (d.tie) {
+      res.textContent = "Tie 🤝";
+      conf.textContent = d.topTwo.map(o => o.text).join(" vs ");
+    } else {
+      res.textContent = d.winner;
+      conf.textContent = "Confidence: " + d.confidence;
+    }
+  });
+</script>
+
+</body>
+</html>

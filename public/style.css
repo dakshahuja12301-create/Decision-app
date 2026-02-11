@@ -1,0 +1,38 @@
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #e5e7eb;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  margin: 6px 4px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22d3ee, #a78bfa);
+}
+
+.secondary {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Create Decision</h2>
+  <input id="title" placeholder="Title">
+  <textarea id="options" rows="5" placeholder="One option per line"></textarea>
+
+  <select id="time">
+    <option value="">No timer</option>
+    <option value="600000">10 minutes</option>
+    <option value="3600000">1 hour</option>
+  </select>
+
+  <button onclick="create()">Create</button>
+
+  <div id="invite" style="display:none;">
+    <button onclick="copy()">Copy Invite Link</button>
+  </div>
+
+  <button class="secondary" onclick="location.href='settings.html'">Settings</button>
+</div>
+
+<script>
+async function create() {
+  const title = document.getElementById("title").value.trim();
+  const options = document.getElementById("options").value.split("\n").filter(Boolean);
+  const duration = document.getElementById("time").value || null;
+
+  const r = await fetch("/create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, options, duration })
+  });
+
+  const d = await r.json();
+  window.link = `${location.origin}/vote.html?id=${d.id}`;
+  document.getElementById("invite").style.display = "block";
+}
+
+function copy() {
+  navigator.clipboard.writeText(window.link);
+  alert("Invite link copied");
+}
+</script>
+
+</body>
+</html>

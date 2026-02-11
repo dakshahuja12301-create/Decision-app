@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="title"></h2>
+  <p id="info"></p>
+  <div id="opts"></div>
+
+  <button onclick="closeVote()">Close Voting</button>
+  <button onclick="go()">See Result</button>
+</div>
+
+<script>
+let voterId = localStorage.getItem("voterId");
+if (!voterId) {
+  voterId = crypto.randomUUID();
+  localStorage.setItem("voterId", voterId);
+}
+
+const id = new URLSearchParams(location.search).get("id");
+
+fetch(`/decision/${id}`)
+  .then(r => r.json())
+  .then(d => {
+    title.textContent = d.title;
+    info.textContent = `Votes: ${d.votes}` + (d.closed ? " (Closed)" : "");
+    d.options.forEach((o, i) => {
+      opts.innerHTML += `
+        <p><b>${o}</b><br>
+        <button onclick="vote(${i},'love')">❤️</button>
+        <button onclick="vote(${i},'fine')">🙂</button>
+        <button onclick="vote(${i},'meh')">😐</button>
+        <button onclick="vote(${i},'no')">🚫</button></p>`;
+    });
+  });
+
+async function vote(i, v) {
+  const r = await fetch(`/vote/${id}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ optionIndex: i, vote: v, voterId })
+  });
+  alert(r.ok ? "Vote recorded" : "Voting closed / already voted");
+}
+
+function closeVote() {
+  fetch(`/close/${id}`, { method: "POST" }).then(() => alert("Voting closed"));
+}
+
+function go() {
+  location.href = `/result.html?id=${id}`;
+}
+</script>
+
+</body>
+</html>
